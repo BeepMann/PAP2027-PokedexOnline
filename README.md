@@ -13,10 +13,10 @@ O meu projeto vai ser um site onde será possível ver a informação sobre vár
 
 ## Funcionalidades
 ### Núcleo mínimo (obrigatório)
-- [x] Listagem dos 151 Pokémon da 1.ª geração com tipos e *base stats*
+- [x] Listagem no mínimo dos 151 Pokémon da 1.ª geração com tipos e *base stats*
 - [x] Pesquisa dinâmica por nome e filtragem por tipo
 - [ ] Filtragem por ataques aprendidos e por jogo de introdução/aparição
-- [ ] Página de detalhes de cada Pokémon (ataques, habilidades passivas, descrições por jogo e formas Mega Evolução / Gigantamax)
+- [ ] Página de detalhes de cada Pokémon (ataques, habilidades passivas, descrições por jogo e formas Mega Evolução /Formas Regionais/ Gigantamax)
 
 ### Extras (se houver tempo)
 - [ ] Adição de Pokémon de gerações posteriores e jogos *spin-off*
@@ -45,7 +45,7 @@ O meu projeto vai ser um site onde será possível ver a informação sobre vár
 ## Planeamento
 | Fase | Período | Estado |
 | --- | --- | --- |
-| Análise e modelação da base de dados | nov 2026 | Concluído |
+| Análise e modelação da base de dados | nov 2026 | Concluído mas poderá receber alterações|
 | Desenvolvimento do núcleo mínimo | dez 2026 – mar 2027 | Em curso |
 | Testes e correções | abr 2027 | Por fazer |
 | Relatório e apresentação | mai 2027 – jun 2027 | Por fazer |
