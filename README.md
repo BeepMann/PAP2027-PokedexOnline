@@ -26,8 +26,8 @@ O meu projeto vai ser um site onde será possível ver a informação sobre vár
 ## Tecnologias
 | Camada | Tecnologia |
 | --- | --- |
-| Interface | HTML5, CSS3, JavaScript |
-| Servidor | PHP 8+ (PDO), Bootstrap 5|
+| Interface |HTML5, CSS3, JavaScript e **Bootstrap 5.3** |
+| Servidor | PHP 8+ (PDO), Bootstrap |
 | Base de dados | MySQL / MariaDB |
 | Outras | XAMPP / Laragon, phpMyAdmin, Git & GitHub |
 
