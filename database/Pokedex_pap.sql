@@ -119,6 +119,16 @@ CREATE TABLE pokemon_ataques (
     FOREIGN KEY (id_ataque) REFERENCES ataques(id_ataque)
 );
 
+-- Tabela de Linhas Evolutivas
+CREATE TABLE IF NOT EXISTS evolucoes (
+    id_evolucao INT AUTO_INCREMENT PRIMARY KEY,
+    id_pokemon_origem INT NOT NULL,
+    id_pokemon_destino INT NOT NULL,
+    metodo VARCHAR(100) NULL,
+    FOREIGN KEY (id_pokemon_origem) REFERENCES pokemons(id_pokemon) ON DELETE CASCADE,
+    FOREIGN KEY (id_pokemon_destino) REFERENCES pokemons(id_pokemon) ON DELETE CASCADE
+);
+
 -- ============================================================================
 -- 2. INSERÇÃO DE DADOS BASE (TIPOS, JOGOS E HABILIDADES)
 -- ============================================================================
@@ -470,3 +480,188 @@ INSERT INTO pokemon_jogos_info (id_pokemon, id_jogo, descricao_pokedex) VALUES
 (25, 3, 'Mantém a cauda erguida para vigiar os arredores. Se puxares a cauda, ele tentará morder-te.'),
 (94, 1, 'Sob a lua cheia, este Pokémon gosta de imitar as sombras das pessoas e rir-se do medo delas.'),
 (150, 1, 'Foi criado por um cientista após anos de experiências horríveis de manipulação genética e engenharia de ADN.');
+
+-- ============================================================================
+-- 6. LINHAS EVOLUTIVAS DA 1.ª GERAÇÃO (69 REGISTOS)
+-- ============================================================================
+
+INSERT INTO evolucoes (id_pokemon_origem, id_pokemon_destino, metodo) VALUES
+-- Bulbasaur -> Ivysaur -> Venusaur
+(1, 2, 'Nível 16'),
+(2, 3, 'Nível 32'),
+
+-- Charmander -> Charmeleon -> Charizard
+(4, 5, 'Nível 16'),
+(5, 6, 'Nível 36'),
+
+-- Squirtle -> Wartortle -> Blastoise
+(7, 8, 'Nível 16'),
+(8, 9, 'Nível 36'),
+
+-- Caterpie -> Metapod -> Butterfree
+(10, 11, 'Nível 7'),
+(11, 12, 'Nível 10'),
+
+-- Weedle -> Kakuna -> Beedrill
+(13, 14, 'Nível 7'),
+(14, 15, 'Nível 10'),
+
+-- Pidgey -> Pidgeotto -> Pidgeot
+(16, 17, 'Nível 18'),
+(17, 18, 'Nível 36'),
+
+-- Rattata -> Raticate
+(19, 20, 'Nível 20'),
+
+-- Spearow -> Fearow
+(21, 22, 'Nível 20'),
+
+-- Ekans -> Arbok
+(23, 24, 'Nível 22'),
+
+-- Pikachu -> Raichu
+(25, 26, 'Pedra de Trovão'),
+
+-- Sandshrew -> Sandslash
+(27, 28, 'Nível 22'),
+
+-- Nidoran♀ -> Nidorina -> Nidoqueen
+(29, 30, 'Nível 16'),
+(30, 31, 'Pedra da Lua'),
+
+-- Nidoran♂ -> Nidorino -> Nidoking
+(32, 33, 'Nível 16'),
+(33, 34, 'Pedra da Lua'),
+
+-- Clefairy -> Clefable
+(35, 36, 'Pedra da Lua'),
+
+-- Vulpix -> Ninetales
+(37, 38, 'Pedra de Fogo'),
+
+-- Jigglypuff -> Wigglytuff
+(39, 40, 'Pedra da Lua'),
+
+-- Zubat -> Golbat
+(41, 42, 'Nível 22'),
+
+-- Oddish -> Gloom -> Vileplume
+(43, 44, 'Nível 21'),
+(44, 45, 'Pedra Folha'),
+
+-- Paras -> Parasect
+(46, 47, 'Nível 24'),
+
+-- Venonat -> Venomoth
+(48, 49, 'Nível 31'),
+
+-- Diglett -> Dugtrio
+(50, 51, 'Nível 26'),
+
+-- Meowth -> Persian
+(52, 53, 'Nível 28'),
+
+-- Psyduck -> Golduck
+(54, 55, 'Nível 33'),
+
+-- Mankey -> Primeape
+(56, 57, 'Nível 28'),
+
+-- Growlithe -> Arcanine
+(58, 59, 'Pedra de Fogo'),
+
+-- Poliwag -> Poliwhirl -> Poliwrath
+(60, 61, 'Nível 25'),
+(61, 62, 'Pedra de Água'),
+
+-- Abra -> Kadabra -> Alakazam
+(63, 64, 'Nível 16'),
+(64, 65, 'Troca'),
+
+-- Machop -> Machoke -> Machamp
+(66, 67, 'Nível 28'),
+(67, 68, 'Troca'),
+
+-- Bellsprout -> Weepinbell -> Victreebel
+(69, 70, 'Nível 21'),
+(70, 71, 'Pedra Folha'),
+
+-- Tentacool -> Tentacruel
+(72, 73, 'Nível 30'),
+
+-- Geodude -> Graveler -> Golem
+(74, 75, 'Nível 25'),
+(75, 76, 'Troca'),
+
+-- Ponyta -> Rapidash
+(77, 78, 'Nível 40'),
+
+-- Slowpoke -> Slowbro
+(79, 80, 'Nível 37'),
+
+-- Magnemite -> Magneton
+(81, 82, 'Nível 30'),
+
+-- Doduo -> Dodrio
+(84, 85, 'Nível 31'),
+
+-- Seel -> Dewgong
+(86, 87, 'Nível 34'),
+
+-- Grimer -> Muk
+(88, 89, 'Nível 38'),
+
+-- Shellder -> Cloyster
+(90, 91, 'Pedra de Água'),
+
+-- Gastly -> Haunter -> Gengar
+(92, 93, 'Nível 25'),
+(93, 94, 'Troca'),
+
+-- Drowzee -> Hypno
+(96, 97, 'Nível 26'),
+
+-- Krabby -> Kingler
+(98, 99, 'Nível 28'),
+
+-- Voltorb -> Electrode
+(100, 101, 'Nível 30'),
+
+-- Exeggcute -> Exeggutor
+(102, 103, 'Pedra Folha'),
+
+-- Cubone -> Marowak
+(104, 105, 'Nível 28'),
+
+-- Koffing -> Weezing
+(109, 110, 'Nível 35'),
+
+-- Rhyhorn -> Rhydon
+(111, 112, 'Nível 42'),
+
+-- Horsea -> Seadra
+(116, 117, 'Nível 32'),
+
+-- Goldeen -> Seaking
+(118, 119, 'Nível 33'),
+
+-- Staryu -> Starmie
+(120, 121, 'Pedra de Água'),
+
+-- Magikarp -> Gyarados
+(129, 130, 'Nível 20'),
+
+-- Eevee -> Vaporeon / Jolteon / Flareon
+(133, 134, 'Pedra de Água'),
+(133, 135, 'Pedra de Trovão'),
+(133, 136, 'Pedra de Fogo'),
+
+-- Omanyte -> Omastar
+(138, 139, 'Nível 40'),
+
+-- Kabuto -> Kabutops
+(140, 141, 'Nível 40'),
+
+-- Dratini -> Dragonair -> Dragonite
+(147, 148, 'Nível 30'),
+(148, 149, 'Nível 55');

@@ -1,5 +1,6 @@
 <?php
 require_once 'conexao.php';
+require_once 'tipos_config.php';
 
 // Obter todos os tipos para preencher o filtro dropdown
 $stmtTipos = $pdo->query("SELECT id_tipo, nome FROM tipos ORDER BY nome ASC");
@@ -41,32 +42,27 @@ $stmt = $pdo->prepare($sql);
 $stmt->execute($params);
 $pokemons = $stmt->fetchAll();
 
-// Função auxiliar para mapear cada tipo a classes de cores do Bootstrap
-function corBadgeTipo(string $tipo): string {
-    return match ($tipo) {
-        'Fogo'      => 'bg-danger text-white',
-        'Água'      => 'bg-primary text-white',
-        'Erva'      => 'bg-success text-white',
-        'Elétrico'  => 'bg-warning text-dark',
-        'Gelo'      => 'bg-info text-dark',
-        'Psíquico', 'Fada' => 'bg-danger-subtle text-danger-emphasis border border-danger-subtle',
-        'Lutador', 'Terra', 'Pedra' => 'bg-warning-subtle text-warning-emphasis border border-warning-subtle',
-        'Venenoso', 'Fantasma', 'Dragão' => 'bg-primary-subtle text-primary-emphasis border border-primary-subtle',
-        'Noturno'   => 'bg-dark text-white',
-        'Aço', 'Voador', 'Normal', 'Inseto' => 'bg-secondary text-white',
-        default     => 'bg-secondary text-white',
-    };
-}
 ?>
 <!DOCTYPE html>
 <html lang="pt">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Pokédex Online — PAP</title>
-    <!-- Bootstrap 5.3 CSS -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        .card-pokemon {
+            transition: transform 0.15s ease, box-shadow 0.15s ease;
+        }
+
+        .card-pokemon:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.12) !important;
+        }
+    </style>
 </head>
+
 <body class="bg-light">
 
     <!-- Barra de Navegação -->
@@ -88,11 +84,11 @@ function corBadgeTipo(string $tipo): string {
                 <form method="GET" action="index.php" class="row g-3 align-items-end">
                     <div class="col-md-5">
                         <label for="nome" class="form-label fw-semibold">Nome do Pokémon</label>
-                        <input type="text" id="nome" name="nome" class="form-control" 
-                               placeholder="Ex: Pikachu, Charizard..." 
-                               value="<?= htmlspecialchars($pesquisa) ?>">
+                        <input type="text" id="nome" name="nome" class="form-control"
+                            placeholder="Ex: Pikachu, Charizard..."
+                            value="<?= htmlspecialchars($pesquisa) ?>">
                     </div>
-                    
+
                     <div class="col-md-4">
                         <label for="tipo" class="form-label fw-semibold">Tipo Elemental</label>
                         <select id="tipo" name="tipo" class="form-select">
@@ -128,86 +124,91 @@ function corBadgeTipo(string $tipo): string {
         <?php else: ?>
             <div class="row row-cols-1 row-cols-sm-2 row-cols-md-3 row-cols-lg-4 g-4">
                 <?php foreach ($pokemons as $p): ?>
-                    <?php 
-                        $totalStats = $p['hp'] + $p['ataque'] + $p['defesa'] + $p['ataque_especial'] + $p['defesa_especial'] + $p['velocidade'];
+                    <?php
+                    $totalStats = $p['hp'] + $p['ataque'] + $p['defesa'] + $p['ataque_especial'] + $p['defesa_especial'] + $p['velocidade'];
                     ?>
                     <div class="col">
-                        <div class="card h-100 shadow-sm border-0">
-                            <div class="card-header bg-white border-0 pt-3 pb-0 d-flex justify-content-between align-items-center">
-                                <span class="text-muted fw-bold small">
-                                    #<?= str_pad($p['id_pokemon'], 3, '0', STR_PAD_LEFT) ?>
-                                </span>
-                                <span class="badge bg-light text-dark border">
-                                    Total: <?= $totalStats ?>
-                                </span>
-                            </div>
-                            
-                            <div class="card-body">
-                                <h5 class="card-title fw-bold mb-2">
-                                    <?= htmlspecialchars($p['nome']) ?>
-                                </h5>
-                                
-                                <div class="mb-3">
-                                    <span class="badge rounded-pill <?= corBadgeTipo($p['tipo_1']) ?>">
-                                        <?= htmlspecialchars($p['tipo_1']) ?>
+                        <a href="detalhes.php?id=<?= $p['id_pokemon'] ?>" class="text-decoration-none text-dark">
+                            <div class="card card-pokemon h-100 shadow-sm border-0">
+                                <div class="card-header bg-white border-0 pt-3 pb-0 d-flex justify-content-between align-items-center">
+                                    <span class="text-muted fw-bold small">
+                                        #<?= str_pad($p['id_pokemon'], 3, '0', STR_PAD_LEFT) ?>
                                     </span>
-                                    <?php if ($p['tipo_2']): ?>
-                                        <span class="badge rounded-pill <?= corBadgeTipo($p['tipo_2']) ?>">
-                                            <?= htmlspecialchars($p['tipo_2']) ?>
-                                        </span>
-                                    <?php endif; ?>
+                                    <span class="badge bg-light text-dark border">
+                                        Total: <?= $totalStats ?>
+                                    </span>
                                 </div>
 
-                                <hr class="my-2 text-muted">
+                                <div class="card-body">
+                                    <h5 class="card-title fw-bold mb-2">
+                                        <?= htmlspecialchars($p['nome']) ?>
+                                    </h5>
 
-                                <!-- Base Stats em Grelha Bootstrap -->
-                                <div class="row g-1 text-center small mt-2">
-                                    <div class="col-4">
-                                        <div class="p-1 bg-light rounded">
-                                            <span class="text-muted d-block">HP</span>
-                                            <strong><?= $p['hp'] ?></strong>
+                                    <div class="mb-3">
+                                        <span class="badge rounded-pill" style="<?= estiloBadgeTipo($p['tipo_1'], $temasPorTipo) ?>">
+                                            <?= htmlspecialchars($p['tipo_1']) ?>
+                                        </span>
+                                        <?php if ($p['tipo_2']): ?>
+                                            <span class="badge rounded-pill" style="<?= estiloBadgeTipo($p['tipo_2'], $temasPorTipo) ?>">
+                                                <?= htmlspecialchars($p['tipo_2']) ?>
+                                            </span>
+                                        <?php endif; ?>
+                                    </div>
+
+                                    <hr class="my-2 text-muted">
+
+                                    <div class="row g-1 text-center small mt-2">
+                                        <div class="col-4">
+                                            <div class="p-1 bg-light rounded">
+                                                <span class="text-muted d-block">HP</span>
+                                                <strong><?= $p['hp'] ?></strong>
+                                            </div>
+                                        </div>
+                                        <div class="col-4">
+                                            <div class="p-1 bg-light rounded">
+                                                <span class="text-muted d-block">ATK</span>
+                                                <strong><?= $p['ataque'] ?></strong>
+                                            </div>
+                                        </div>
+                                        <div class="col-4">
+                                            <div class="p-1 bg-light rounded">
+                                                <span class="text-muted d-block">DEF</span>
+                                                <strong><?= $p['defesa'] ?></strong>
+                                            </div>
+                                        </div>
+                                        <div class="col-4">
+                                            <div class="p-1 bg-light rounded">
+                                                <span class="text-muted d-block">SpA</span>
+                                                <strong><?= $p['ataque_especial'] ?></strong>
+                                            </div>
+                                        </div>
+                                        <div class="col-4">
+                                            <div class="p-1 bg-light rounded">
+                                                <span class="text-muted d-block">SpD</span>
+                                                <strong><?= $p['defesa_especial'] ?></strong>
+                                            </div>
+                                        </div>
+                                        <div class="col-4">
+                                            <div class="p-1 bg-light rounded">
+                                                <span class="text-muted d-block">VEL</span>
+                                                <strong><?= $p['velocidade'] ?></strong>
+                                            </div>
                                         </div>
                                     </div>
-                                    <div class="col-4">
-                                        <div class="p-1 bg-light rounded">
-                                            <span class="text-muted d-block">ATK</span>
-                                            <strong><?= $p['ataque'] ?></strong>
-                                        </div>
-                                    </div>
-                                    <div class="col-4">
-                                        <div class="p-1 bg-light rounded">
-                                            <span class="text-muted d-block">DEF</span>
-                                            <strong><?= $p['defesa'] ?></strong>
-                                        </div>
-                                    </div>
-                                    <div class="col-4">
-                                        <div class="p-1 bg-light rounded">
-                                            <span class="text-muted d-block">SpA</span>
-                                            <strong><?= $p['ataque_especial'] ?></strong>
-                                        </div>
-                                    </div>
-                                    <div class="col-4">
-                                        <div class="p-1 bg-light rounded">
-                                            <span class="text-muted d-block">SpD</span>
-                                            <strong><?= $p['defesa_especial'] ?></strong>
-                                        </div>
-                                    </div>
-                                    <div class="col-4">
-                                        <div class="p-1 bg-light rounded">
-                                            <span class="text-muted d-block">VEL</span>
-                                            <strong><?= $p['velocidade'] ?></strong>
-                                        </div>
-                                    </div>
+                                </div>
+
+                                <div class="card-footer bg-white border-0 pt-0 pb-3 text-end">
+                                    <span class="small fw-semibold text-danger">Ver detalhes &rarr;</span>
                                 </div>
                             </div>
-                        </div>
+                        </a>
                     </div>
                 <?php endforeach; ?>
             </div>
         <?php endif; ?>
     </main>
 
-    <!-- Bootstrap 5.3 JS Bundle -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 </body>
+
 </html>
